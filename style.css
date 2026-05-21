@@ -10,16 +10,21 @@ input{
 }
 
 button{
-    padding: 10px;
-    background: cyan;
+    padding: 10px 20px;
+    background: #4caf50;
+    color: white;
     border: none;
+    border-radius: 25px;
     cursor: pointer;
     margin-left: 5px;
+    font-size: 16px;
+    transition: 0.3s;
 }
 
 button.hover{
     background: blue;
     color: white;
+    transform: scale(1.1);
 }
 
 li{
@@ -41,3 +46,23 @@ h1{
 .delete-btn{
     background: red;
 }
+
+.light{
+    background: white;
+    color: black;
+}
+
+.light input{
+    background: #ddd;
+}
+
+.light li{
+    color:black;
+}
+
+#themebtn{
+    position: absolute;
+    top: 20px;
+    right: 20px;
+}
+

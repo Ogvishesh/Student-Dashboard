@@ -1,3 +1,6 @@
+const clearbtn = 
+document.getElementById("clearbtn")
+
 const button =
 document.querySelector("button");
 
@@ -6,6 +9,9 @@ document.getElementById("taskinput");
 
 const list =
 document.getElementById("tasklist");
+
+const themebtn =
+document.getElementById("themebtn");
 
 button.addEventListener("click",function(){
     const task = input.value ;
@@ -21,6 +27,7 @@ button.addEventListener("click",function(){
 
     // complete task when clicked
     li.addEventListener("click",function(){
+        saveTasks();
     });
 
     // delete button
@@ -30,15 +37,22 @@ button.addEventListener("click",function(){
     
 
     // delete task
-    deletebtn.addEventListener("click",function(){
+    deletebtn.addEventListener("click",function(event){
+        event.stopPropagation();
         li.remove();
+        saveTasks();
+        updatecount();
     });
 
     // add delete button inside li
     li.appendChild(deletebtn);
 
+
     // show task
     list.appendChild(li);
+    saveTasks();
+    updatecount();
+    
 
     // empty input 
     input.value = "";
@@ -49,4 +63,29 @@ input.addEventListener("keypress",function(event){
     if(event.key === "Enter"){
         button.click();
     }
+});
+
+function saveTasks(){
+    localStorage.setItem("tasks",list.innerHTML);
+}
+
+function showTasks(){
+    list.innerHTML = localStorage.getItem("tasks");
+}
+showTasks();
+updatecount();
+
+clearbtn.addEventListener("click",function(){
+    list.innerHTML = "";
+    localStorage.removeItem("tasks");
+});
+
+function updatecount(){
+    const total = list.children.length;
+
+    document.getElementById("taskcount").textContent = "Total tasks: " + total;
+}
+
+themebtn.addEventListener("click",function(){
+    document.body.classList.toggle("light");
 });
